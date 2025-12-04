@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET MCQs - Neural Control & Coordination Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .question { margin-bottom: 20px; }
+        .question h3 { font-weight: bold; }
+        .options { margin-left: 20px; }
+        .feedback { margin-top: 10px; font-weight: bold; }
+        .correct { color: green; }
+        .incorrect { color: red; }
+        .submit-btn { margin-top: 20px; padding: 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        .score { margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>NEET MCQs - Neural Control & Coordination Quiz</h1>
+    <p>Select an answer for each question. Feedback will appear immediately. Click "Submit Quiz" at the end for your score.</p>
+    
+    <div id="quiz-container"></div>
+    
+    <button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+    <div id="score-display" class="score"></div>
+
+    <script>
+        // Array of questions, options, and correct indices (0-based)
+        const questions = [
+            { question: "1. Which part of the brain is essential for storing long-term memories?", options: ["A. Hypothalamus", "B. Hippocampus", "C. Cerebellum", "D. Medulla"], correct: 1 },
+            { question: "2. Saltatory conduction occurs because of…", options: ["A. Continuous depolarization", "B. Presence of Schwann cells only", "C. Nodes of Ranvier", "D. High K⁺ permeability"], correct: 2 },
+            { question: "3. A neuron fails to generate another action potential for a short time. This period is called…", options: ["A. Relative refractory period", "B. Absolute refractory period", "C. Depolarization period", "D. Repolarization"], correct: 1 },
+            { question: "4. Which ion is directly responsible for neurotransmitter release into synaptic cleft?", options: ["A. Na⁺", "B. K⁺", "C. Ca²⁺", "D. Cl⁻"], correct: 2 },
+            { question: "5. Injury to cerebellum causes…", options: ["A. Loss of intelligence", "B. Loss of memory", "C. Loss of muscle coordination", "D. Loss of sleep-wake cycle"], correct: 2 },
+            { question: "6. Parasympathetic stimulation causes which of the following?", options: ["A. Increased heart rate", "B. Dilation of pupil", "C. Constriction of pupil", "D. Glycogen breakdown"], correct: 2 },
+            { question: "7. Which neurotransmitter is primarily inhibitory in the CNS?", options: ["A. Dopamine", "B. Serotonin", "C. GABA", "D. Glutamate"], correct: 2 },
+            { question: "8. Resting membrane potential is mainly maintained by…", options: ["A. Na⁺ influx", "B. K⁺ efflux", "C. Ca²⁺ influx", "D. Cl⁻ efflux"], correct: 1 },
+            { question: "9. Which type of neuron is not found in humans?", options: ["A. Bipolar", "B. Unipolar", "C. Multipolar", "D. Pseudounipolar"], correct: 1 },
+            { question: "10. What happens when threshold potential is not reached?", options: ["A. Weak action potential occurs", "B. No action potential occurs", "C. Strong action potential occurs", "D. Repolarization only"], correct: 1 },
+            { question: "11. Rod cells in eyes contain…", options: ["A. Iodopsin", "B. Rhodopsin", "C. Melanin", "D. Photopsin"], correct: 1 },
+            { question: "12. Which part of the ear is responsible for dynamic equilibrium (rotational movement)?", options: ["A. Cochlea", "B. Statocyst", "C. Semicircular canals", "D. Organ of Corti"], correct: 2 },
+            { question: "13. Parkinson’s disease occurs due to deficiency of…", options: ["A. GABA", "B. Dopamine", "C. Acetylcholine", "D. Serotonin"], correct: 1 },
+            { question: "14. Saltatory conduction increases speed of nerve impulse because…", options: ["A. It reduces synapses", "B. It jumps between nodes", "C. It increases membrane thickness", "D. It increases axon length"], correct: 1 },
+            { question: "15. “All-or-none law” is applicable to…", options: ["A. Synapse", "B. Myelinated axons only", "C. Neuron membrane", "D. Neurotransmitters"], correct: 2 },
+            { question: "16. When a neuron is at rest, which statement is TRUE?", options: ["A. Na⁺ is more inside", "B. K⁺ is more outside", "C. Inside is negatively charged", "D. Ca²⁺ is high inside"], correct: 2 },
+            { question: "17. The velocity of nerve impulse is highest in…", options: ["A. Non-myelinated thin fibres", "B. Myelinated thick fibres", "C. Spinal interneurons", "D. Preganglionic fibres"], correct: 1 },
+            { question: "18. Synaptic delay occurs due to…", options: ["A. Electrical resistance", "B. Time taken for neurotransmitter release", "C. Axon length", "D. Presence of myelin"], correct: 1 },
+            { question: "19. Which part regulates body temperature?", options: ["A. Pons", "B. Thalamus", "C. Hypothalamus", "D. Midbrain"], correct: 2 },
+            { question: "20. Which cranial nerve is longest?", options: ["A. Optic", "B. Facial", "C. Vagus", "D. Trigeminal"], correct: 2 },
+            { question: "21. The blind spot lacks…", options: ["A. Rods", "B. Cones", "C. Both rods and cones", "D. Blood vessels"], correct: 2 },
+            { question: "22. Refractory period ensures…", options: ["A. Continuous conduction", "B. No backward conduction", "C. Stronger action potentials", "D. Entry of Na⁺ only"], correct: 1 },
+            { question: "23. Myelin sheath is formed by…", options: ["A. Microglia", "B. Schwann cells", "C. Ependymal cells", "D. Astrocytes"], correct: 1 },
+            { question: "24. Which receptor detects stretch in muscles?", options: ["A. Pacinian corpuscle", "B. Ruffini endings", "C. Muscle spindle", "D. Meissner corpuscle"], correct: 2 },
+            { question: "25. Colour vision defect occurs due to damage of…", options: ["A. Rods", "B. Cones", "C. Bipolar cells", "D. Ganglion cells"], correct: 1 },
+            { question: "26. Which ion initiates depolarization?", options: ["A. K⁺ efflux", "B. Na⁺ influx", "C. Cl⁻ influx", "D. Ca²⁺ influx"], correct: 1 },
+            { question: "27. If cerebrum is damaged, which function is MOST affected?", options: ["A. Heartbeat", "B. Coordination", "C. Memory & intelligence", "D. Balance"], correct: 2 },
+            { question: "28. Ear ossicles amplify sound by…", options: ["A. 2–3 times", "B. 10 times", "C. 20 times", "D. 100 times"], correct: 2 },
+            { question: "29. The pacemaker of brain’s sleep–wake rhythm is…", options: ["A. Pineal gland", "B. Hypothalamus", "C. Thalamus", "D. Amygdala"], correct: 0 },
+            { question: "30. Area responsible for speech production?", options: ["A. Broca’s area", "B. Wernicke’s area", "C. Frontal eye field", "D. Occipital cortex"], correct: 0 },
+            { question: "31. Action potential peak is due to…", options: ["A. Maximum K⁺ influx", "B. Maximum Na⁺ influx", "C. Ca²⁺ influx", "D. Cl⁻ efflux"], correct: 1 },
+            { question: "32. The first event at the synapse when AP arrives is…", options: ["A. Na⁺ entry", "B. Ca²⁺ entry", "C. Neurotransmitter release", "D. Post-synaptic depolarization"], correct: 1 },
+            { question: "33. The fovea centralis has…", options: ["A. Only rods", "B. Only cones", "C. Both rods and cones", "D. No photoreceptors"], correct: 1 },
+            { question: "34. Which nerve is purely sensory?", options: ["A. Vagus", "B. Vestibulocochlear", "C. Trigeminal", "D. Facial"], correct: 1 },
+            { question: "35. Choose the correct neural order in reflex action.", options: ["A. Receptor → Motor → Sensory → CNS", "B. CNS → Receptor → Sensory → Motor", "C. Receptor → Sensory → CNS → Motor", "D. Motor → CNS → Receptor → Sensory"], correct: 2 },
+            { question: "36. Identify the labelled parts of the neuron<br><pre>(A)———●====Axon====●——(C)\n               |          |\n              (B)        (D)</pre>", options: ["A. Dendrite, Nucleus, Axon terminal, Node of Ranvier", "B. Axon, Dendrite, Node of Ranvier, Axon terminal", "C. Dendrite, Axon hillock, Axon terminal, Node of Ranvier", "D. Nucleus, Dendrite, Myelin, Axon terminal"], correct: 2 },
+            { question: "37. Diagram of human brain<br><pre>(A)\n     _________\n    /         \\\n(B)|           |(C)\n    \\_________/\n       (D)</pre>", options: ["A. A–Cerebellum, B–Cerebrum, C–Pons, D–Medulla", "B. A–Cerebrum, B–Cerebellum, C–Medulla, D–Pons", "C. A–Cerebrum, B–Thalamus, C–Cerebellum, D–Medulla", "D. A–Cerebrum, B–Cerebellum, C–Cerebrum, D–Medulla"], correct: 1 },
+            { question: "38. Eye diagram (cross section)<br><pre>(A)     (B)\n      \\      /\n       \\    /\n        \\  /\n         (C)</pre><br>A = Black outer layer<br>B = Middle vascular layer<br>C = Inner sensory layer", options: ["A. Choroid, Retina, Sclera", "B. Sclera, Choroid, Retina", "C. Retina, Sclera, Choroid", "D. Cornea, Retina, Sclera"], correct: 1 }
+        ];
+
+        const container = document.getElementById('quiz-container');
+        let userAnswers = new Array(questions.length).fill(null); // Track user selections
+
+        // Generate HTML for questions
+        questions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `<h3>${q.question}</h3><div class="options"></div><div class="feedback" id="feedback-${index}"></div>`;
+            const optionsDiv = questionDiv.querySelector('.options');
+            
+            q.options.forEach((option, optIndex) => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="radio" name="q${index}" value="${optIndex}"> ${option}<br>`;
+                optionsDiv.appendChild(label);
+            });
+            
+            container.appendChild(questionDiv);
+            
+            // Add event listener for immediate feedback
+            optionsDiv.addEventListener('change', (e) => {
+                const selected = parseInt(e.target.value);
+                userAnswers[index] = selected;
+                const feedbackDiv = document.getElementById(`feedback-${index}`);
+                if (selected === q.correct) {
+                    feedbackDiv.innerHTML = '<span class="correct">Correct!</span>';
+                } else {
+                    feedbackDiv.innerHTML = `<span class="incorrect">Incorrect! The correct answer is: ${q.options[q.correct]}</span>`;
+                }
+            });
+        });
+
+        // Submit function to calculate score
+        function submitQuiz() {
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) correctCount++;
+            });
+            document.getElementById('score-display').innerHTML = `You got ${correctCount} out of ${questions.length} correct.`;
+        }
+    </script>
+</body>
+</html>
+    
+    
+ 
